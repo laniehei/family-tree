@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Our family tree</title>
+<style>
+:root{color:#183e36;background:#e8e7dc;font:18px/1.55 "Avenir Next","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(14px,4vw,72px);min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 16%,#fbf9f0,transparent 72%),linear-gradient(120deg,#eeeee5,#dfdfd2)}
+main{width:min(1040px,100%);display:grid;grid-template-columns:1fr 1fr;background:#fdfaf1;box-shadow:0 3px 5px #47391726,0 20px 48px #483f2529;outline:1px solid #64533820;border-radius:6px 10px 10px 6px;overflow:hidden}
+section{position:relative;display:grid;place-items:center;align-content:center;min-height:clamp(540px,72svh,690px);background:linear-gradient(90deg,#001c193d,transparent 3%,#081f2040 5%,#b4c98b10 6%,transparent 12%),radial-gradient(ellipse at 40% 22%,#245447,#103b33 80%);color:#f6e7be;padding:55px 32px 70px 48px}
+section::after{content:"";position:absolute;inset:19px 19px 19px 35px;border:1px solid #dcbc7a90;outline:1px solid #dcbc7a67;outline-offset:-6px}
+#tree{width:100%;max-width:400px;display:block;overflow:visible}
+h1,h2{font:normal clamp(38px,4.4vw,58px)/1.1 Georgia,serif;letter-spacing:-.047em;text-align:center;margin:0}
+h1{margin:4% 0 6%;text-shadow:0 2px 2px #0016107a}
+h1 em{font-weight:normal}
+h2{text-align:left;color:#183e36;font-size:clamp(38px,4.2vw,54px)}
+form{padding:clamp(30px,5vw,76px);display:flex;justify-content:center;flex-direction:column;box-shadow:inset 23px 0 24px -26px #88724c77}
+p{color:#425950;margin:16px 0 30px}
+label{font-weight:600;font-size:17px}
+input,button{font:inherit;color:inherit}
+input{min-width:0;flex:1;padding:16px 0 16px 14px;letter-spacing:.025em;font:19px/1.35 Menlo,Consolas,monospace;border:0;background:transparent}
+.field{display:flex;border-radius:6px;background:white;border:1px solid #879a8d;margin-top:6px}
+.field:focus-within,button:focus-visible{outline:3px solid #b57a36;outline-offset:3px}
+input:focus{outline:0}
+button{cursor:pointer;font-weight:600;border:none;border-radius:6px}
+#show{padding:4px 12px;background:transparent;font-size:16px;text-decoration:underline;text-underline-offset:3px}
+#open{background:#174f43;color:white;padding:14px;margin-top:20px;font-size:19px}
+#open:hover{background:#10362e}
+#open:disabled{cursor:wait;opacity:.75}
+#note{font-size:16px;margin:9px 0 0;color:#53605b}
+#note.error,noscript{color:#942510}
+#leaf{margin:0 0 18px}
+@media(max-width:890px){form{padding-inline:28px}input{font-size:16px}section{padding-inline:38px 22px}}
+@media(max-width:735px){
+ body{padding:14px}
+ main{max-width:480px;grid-template-columns:1fr}
+ section{min-height:0;padding:22px 20px 33px}
+ section::after{inset:10px}
+ form{padding:26px clamp(18px,5vw,34px) 32px;box-shadow:inset 0 20px 21px -29px #7864419e}
+ #leaf,#rule{display:none}
+ #tree{height:clamp(108px,23svh,190px)}
+ h1{margin:7px 0 0;font-size:clamp(32px,8.7vw,40px)}
+ h2{font-size:34px}
+ p{font-size:17px;margin:8px 0 18px}
+ #show{padding:5px 10px}
+ input{padding-left:9px}
+ #open{margin-top:15px}
+}
+@media(max-width:370px){body{padding:6px}form{padding-inline:14px}input{font-size:16px;letter-spacing:0}}
+</style>
+</head>
+<body>
+<main>
+<section>
+ <svg id="tree" viewBox="-210 -275 420 320" aria-hidden="true">
+  <g fill="none" stroke="#d3ba78" stroke-width="1">
+   <path d="M-136 18Q0 -10 136 18M-108 24Q0 3 108 24M-70 29Q0 14 70 29"/>
+  </g>
+  <g id="canopy"></g>
+  <path fill="#e3c88d" d="M-78 17C-41 7 -10 6 -13 -35Q-16 -67 -61 -85Q-20 -75 -11 -59Q-6 -75 -15 -117Q5 -88 5 -67Q28 -101 60 -99C13 -82 5 -55 9 -21C12 4 39 8 82 18Q34 14 19 9L43 19Q7 12 1 10L1 23L-7 10L-42 20L-22 10Z"/>
+  <path fill="none" stroke="#17453c" stroke-width="1.4" d="M-35 10Q0 0 -7 -48M-6 6Q0 -1 -2 -58M30 11Q-5 5 6 -38M-7 -39Q-10 -65 -36 -73"/>
+ </svg>
+ <h1>Our <em>family</em> tree</h1>
+ <svg id="rule" viewBox="0 0 180 20" width="152" height="20" fill="#c7aa6b" aria-hidden="true"><path d="M0 10L74 9V11ZM180 10L106 9V11ZM90 3L95 10L90 17L85 10ZM78 10L81 7L84 10L81 13ZM96 10L99 7L102 10L99 13Z"/></svg>
+</section>
+<form id="door" autocomplete="off">
+ <svg id="leaf" width="44" height="38" viewBox="0 0 36 38" aria-hidden="true" fill="#946332"><path d="M5 35Q15 27 23 9M13 27Q19 22 27 22M17 21Q16 16 12 12" stroke="#946332" stroke-width="1.6" fill="none"/><path d="M21 13Q19 4 31 1Q31 11 21 13M16 19Q5 16 7 6Q17 8 16 19M20 22Q23 12 34 16Q31 23 20 22M11 29Q2 26 2 18Q11 19 11 29M10 32Q19 25 27 31Q20 37 10 32"/></svg>
+ <h2>Welcome</h2>
+ <p>Enter the family code to explore the tree, read stories and look through the photographs.</p>
+ <label for="code">Family code</label>
+ <div class="field"><input id="code" type="password" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" required aria-describedby="note"><button id="show" type="button" aria-controls="code">Show</button></div>
+ <div id="note" role="status">You can leave out the dashes.</div>
+ <button id="open" type="submit">Open family tree &nbsp; →</button>
+ <noscript>Turn on JavaScript in your browser to open the tree.</noscript>
+</form>
+</main>
+<script>
+(()=>{
+ // Draw a small bookplate. All of its artwork is independent of the family records.
+ let seed=92, ink='';
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+ function twig(x,y,angle,length,depth){
+   const a=angle*Math.PI/180,dx=length*Math.sin(a),dy=-length*Math.cos(a);
+   const curl=(rand()-.5)*.36;
+   const X=x+dx,Y=y+dy;
+   ink+='<path fill="none" stroke="#d5b778" stroke-linecap="round" stroke-width="'+(.7+depth**2*.23)+'" d="M'+x+' '+y+'q'+(dx/2-dy*curl)+' '+(dy/2+dx*curl)+' '+dx+' '+dy+'"/>';
+   if(depth){
+     twig(X,Y,angle-15-rand()*22,length*(.65+rand()*.17),depth-1);
+     twig(X,Y,angle+15+rand()*22,length*(.65+rand()*.17),depth-1);
+   }
+   if(depth<=2){
+     for(const side of [-1,1]){
+       const t=rand()*.56+.42;
+       const color=['#f1d699','#d6bc77','#b5be83','#8eb18c'][Math.floor(rand()*4)];
+       ink+='<path transform="translate('+(x+dx*t)+' '+(y+dy*t)+') rotate('+(angle+side*(33+rand()*30))+') scale('+(rand()*.58+.67)+')" fill="'+color+'" d="M0 0Q-7 -5 0 -14Q7 -5 0 0L0 -10Z"/>';
+     }
+     if(rand()<.22)ink+='<circle fill="#e9ad67" cx="'+X+'" cy="'+Y+'" r="2.9"/>';
+   }
+ }
+ for(const spec of [[-8,-49,-64,53,4],[-36,-75,-87,51,4],[-8,-64,-36,59,5],[-5,-67,-9,55,5],[-12,-101,14,43,4],[0,-57,39,58,5],[28,-81,70,53,4],[9,-47,76,53,4]])twig(...spec);
+ document.getElementById('canopy').innerHTML=ink;
+ const door=document.getElementById('door'),input=document.getElementById('code'),show=document.getElementById('show'),note=document.getElementById('note'),submit=document.getElementById('open');
+ const utf8=new TextEncoder();
+ show.onclick=()=>{
+   input.type=input.type==='password'?'text':'password';
+   show.textContent=input.type==='password'?'Show':'Hide';
+   input.focus();
+ };
+ async function read(url){
+   const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'});
+   if(!response.ok)throw new Error('File unavailable');
+   return new Uint8Array(await response.arrayBuffer());
+ }
+ function decrypt(key,blob,label){
+   return crypto.subtle.decrypt({name:'AES-GCM',iv:blob.subarray(0,12),additionalData:utf8.encode(label)},key,blob.subarray(12));
+ }
+ function media(key,files){
+   const previews=new Map();
+   let full;
+   function getFile(path,thumb=false){
+     const file=files[path],id=thumb?file.preview:file.id;
+     if(thumb&&previews.has(id))return previews.get(id);
+     if(!thumb&&full?.id===id)return full.promise;
+     const promise=read('media/'+id+'.bin').then(bytes=>decrypt(key,bytes,id))
+       .then(bytes=>URL.createObjectURL(new Blob([bytes],{type:thumb?'image/jpeg':file.type})))
+       .catch(error=>{previews.delete(id);if(full?.id===id)full=null;throw error});
+     if(thumb)previews.set(id,promise);
+     else{
+       if(full)full.promise.then(url=>setTimeout(()=>URL.revokeObjectURL(url),60000),()=>{});
+       full={id,promise};
+     }
+     return promise;
+   }
+   async function load(el){
+     try{
+       const url=await getFile(el.dataset.photo,el.dataset.size==='preview');
+       if(el.isConnected)el.setAttribute(el.localName==='img'?'src':'href',url);
+     }catch{
+       if(!el.isConnected||el.localName==='a')return;
+       if(el.dataset.size==='preview'){el.style.opacity='1';return}
+       const box=el.closest('#photoDetail')?.querySelector('.fullPrint');
+       if(!box||box.querySelector('button'))return;
+       const retry=document.createElement('button');
+       retry.className='textBtn';retry.textContent='Photo unavailable. Try again';
+       retry.onclick=()=>{retry.remove();pictures(document.getElementById('photoDetail'))};
+       box.prepend(retry);
+     }
+   }
+   const observer=new IntersectionObserver(entries=>{
+     for(const {target,isIntersecting} of entries)if(isIntersecting){observer.unobserve(target);load(target)}
+   },{rootMargin:'300px'});
+   function pictures(root){
+     for(const el of root.querySelectorAll('[data-photo]:not([src]):not([href])')){
+       if(el.dataset.size==='preview')observer.observe(el);
+       else load(el);
+     }
+   }
+   function records(){
+     const viewer=document.getElementById('fileViewer'),body=document.getElementById('recordBody');
+     let sequence=0;
+     viewer.onclose=()=>{sequence++;body.replaceChildren()};
+     async function openFile(path,hash){
+       const request=++sequence;
+       body.textContent='Opening the record…';
+       if(!viewer.open)viewer.showModal();
+       viewer.scrollTop=0;
+       try{
+         const url=await getFile(path);
+         if(request!==sequence)return;
+         const link=document.createElement('a'),type=files[path].type;
+         link.href=url+hash;link.target='_blank';link.rel='noreferrer';
+         link.textContent=type==='application/pdf'?'Open PDF in a new tab ↗':'Open full size ↗';
+         if(type.includes('wordprocessingml')){link.download=path.split('/').pop();link.textContent='Save Word document'}
+         body.replaceChildren(link);
+         if(type.startsWith('image/')){
+           const img=new Image();img.alt='Scanned family record';img.src=url;body.append(img);
+         }
+       }catch{
+         const retry=document.createElement('button');retry.textContent='Record unavailable. Try again';
+         retry.onclick=()=>openFile(path,hash);body.replaceChildren(retry);
+       }
+     }
+     function follow(e){
+       const a=e.target.closest('a[href^="sources/"]');
+       if(!a)return;
+       e.preventDefault();e.stopPropagation();
+       openFile(a.getAttribute('href').split('#')[0],a.hash);
+     }
+     document.addEventListener('click',follow,true);
+     document.addEventListener('auxclick',follow,true);
+   }
+   return {pictures,records};
+ }
+ function error(message){
+   note.textContent=message;note.className='error';submit.disabled=false;
+   submit.textContent='Open family tree →';input.focus();input.select();
+ }
+ door.onsubmit=async e=>{
+   e.preventDefault();
+   if(submit.disabled)return;
+   if(!window.crypto?.subtle||!window.DecompressionStream)return error('Open the HTTPS link in an up-to-date browser.');
+   const code=input.value.toUpperCase().replace(/[-\s–—]/g,'');
+   if(code.length!==16)return error('The code has 16 letters and numbers. Check all four groups.');
+   submit.disabled=true;submit.textContent='Opening…';note.textContent='';
+   let key,book;
+   try{
+     const bytes=await read('book.bin');
+     const material=await crypto.subtle.importKey('raw',utf8.encode(code),'PBKDF2',false,['deriveKey']);
+     key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes.slice(0,16),iterations:600000,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+     const plain=await decrypt(key,bytes.subarray(16),'family-book-v1');
+     const stream=new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'));
+     book=await new Response(stream).json();
+   }catch(err){
+     return error(err.name==='OperationError'?'That code didn’t work. Check it and try again.':'Couldn’t open the tree. Check your connection and try again.');
+   }
+   input.value='';
+   window.familyFiles=media(key,book.files);
+   document.open();
+   document.write(book.html);
+   document.close();
+ };
+})();
+</script>
+</body>
+</html>
